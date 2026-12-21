@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const mysql = require('mysql2/promise');
-const { createDatabase, insert, select, update, upsert, deleteFrom } = require('..');
+const { createDatabase, insert, select, update, upsert, deleteFrom } = require('../dist');
 
 test('MySQL2 prepared statements and InnoDB transactions', async t => {
   const socketPath = process.env.TEST_MYSQL_SOCKET;

@@ -1,20 +1,17 @@
-# MySQL2 Helpers
+# Node Help Functions
 
-Small TypeScript query builders and transaction helpers for Node.js 22+ and `mysql2/promise`. Build a statement, inspect its placeholders and values, then run it through your own pool. No global connection or environment setup on import.
+My personal collection of TypeScript helpers for MySQL2. I use these for CRUD queries and transactions across Node.js projects.
 
-## Try it locally
+## Local setup
 
-The first npm release is pending. In this repository, run `npm ci` and `npm pack`. In your application, install the resulting archive alongside the driver:
-
-```sh
-npm install /path/to/mykyta-mokhynia-mysql2-helpers-0.1.0.tgz mysql2@^3.27.0
-```
+Use Node.js 22 or newer. Run `npm ci` and `npm test` from the repository root.
+The snippets below use paths relative to [examples/crud.ts](examples/crud.ts). To reuse the helpers in another project, copy `src/`, install `mysql2` and adjust the relative import.
 
 ## Read a course
 
 ```ts
 import { createPool } from 'mysql2/promise';
-import { createDatabase, select } from '@mykyta-mokhynia/mysql2-helpers';
+import { createDatabase, select } from '../src';
 
 const pool = createPool(process.env.DATABASE_URL!);
 const db = createDatabase(pool, { camelCase: true });
@@ -27,12 +24,12 @@ async function findCourse(id: number) {
 }
 ```
 
-Call `await pool.end()` when your application shuts down. CommonJS consumers can use `require('@mykyta-mokhynia/mysql2-helpers')`. Use object rows and keep multiple statements disabled. The optional generic describes the expected shape. Validate untrusted data separately.
+Call `await pool.end()` when your application shuts down. Use object rows and keep multiple statements disabled. The optional generic describes the expected shape. Validate untrusted data separately.
 
 ## Save related rows together
 
 ```ts
-import { insert } from '@mykyta-mokhynia/mysql2-helpers';
+import { insert } from '../src';
 
 async function addCourse(name: string, title: string) {
   return db.transaction(async tx => {
@@ -62,7 +59,7 @@ Use transactional tables such as InnoDB. Await each operation on `tx` inside the
 ### Filters and boundaries
 
 ```ts
-import { update } from '@mykyta-mokhynia/mysql2-helpers';
+import { update } from '../src';
 
 await db.write(update('courses', { published: true }, {
   join: 'AND',
@@ -80,6 +77,6 @@ await db.write(update('courses', { published: true }, {
 
 ## Development
 
-Run `npm test` for the build, type checks and unit tests. Run `npm run test:pack` to install and test an archive in a temporary consumer. Run `TEST_MYSQL_SOCKET=/path/to/mysql.sock npm run test:mysql` against an isolated MySQL instance with a `testing` database. Override `TEST_MYSQL_USER`, `TEST_MYSQL_PASSWORD` and `TEST_MYSQL_DATABASE` as needed. The integration test uses temporary tables.
+Run `npm test` for the build, type checks and unit tests. Run `TEST_MYSQL_SOCKET=/path/to/mysql.sock npm run test:mysql` against an isolated MySQL instance with a `testing` database. Override `TEST_MYSQL_USER`, `TEST_MYSQL_PASSWORD` and `TEST_MYSQL_DATABASE` as needed. The integration test uses temporary tables.
 
-See the [CRUD example](https://github.com/mykyta-mokhynia/node_help_functions/blob/HEAD/examples/crud.ts), [migration notes](MIGRATION.md) and [changelog](CHANGELOG.md).
+See the [migration notes](MIGRATION.md) for changes to the original utilities.

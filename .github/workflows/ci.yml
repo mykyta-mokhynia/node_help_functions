@@ -16,7 +16,6 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npm run test:pack
       - name: Test against runner MySQL
         run: |
           sudo systemctl start mysql

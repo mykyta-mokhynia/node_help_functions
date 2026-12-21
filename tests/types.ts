@@ -1,4 +1,4 @@
-import { deleteFrom, insert, upsert, where } from '@mykyta-mokhynia/mysql2-helpers';
+import { deleteFrom, insert, upsert, where } from '../src';
 
 // @ts-expect-error a delete must have a filter
 deleteFrom('users');
@@ -9,7 +9,7 @@ where({ conditions: [{ column: 'id', value: [1, 2] }] });
 // @ts-expect-error undefined is not SQL NULL
 insert('users', { name: undefined });
 
-import type { Database } from '@mykyta-mokhynia/mysql2-helpers';
+import type { Database } from '../src';
 declare const db: Database;
 // @ts-expect-error a write cannot be executed as a read
 db.all(insert('users', { id: 1 }));

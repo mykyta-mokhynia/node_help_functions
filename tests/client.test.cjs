@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { createDatabase, insert, select } = require('..');
+const { createDatabase, insert, select } = require('../dist');
 const read = select('t', ['id']);
 const write = insert('t', { value: "a;b" });
 

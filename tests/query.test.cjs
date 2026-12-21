@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { insert, select, where, deleteFrom, update, upsert, camelCaseRow } = require('..');
+const { insert, select, where, deleteFrom, update, upsert, camelCaseRow } = require('../dist');
 
 test('strings, SQL separators and old temporary ID prefixes stay data', () => {
   const name = "O'Neil; @temp_id";

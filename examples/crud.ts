@@ -1,5 +1,5 @@
 import type { Pool } from 'mysql2/promise';
-import { createDatabase, deleteFrom, insert, select, update, upsert } from '@mykyta-mokhynia/mysql2-helpers';
+import { createDatabase, deleteFrom, insert, select, update, upsert } from '../src';
 
 interface Course {
   id: number;

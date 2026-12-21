@@ -1,32 +1,20 @@
 {
-  "name": "@mykyta-mokhynia/mysql2-helpers",
-  "version": "0.1.0",
-  "description": "Typed MySQL2 query builders, ordered writes and scoped transactions for Node.js",
-  "license": "UNLICENSED",
-  "author": "Mykyta Mokhynia",
-  "repository": { "type": "git", "url": "git+https://github.com/mykyta-mokhynia/node_help_functions.git" },
-  "bugs": { "url": "https://github.com/mykyta-mokhynia/node_help_functions/issues" },
-  "homepage": "https://github.com/mykyta-mokhynia/node_help_functions#readme",
-  "keywords": ["mysql2", "typescript", "query-builder", "transactions", "mysql"],
-  "engines": { "node": ">=22" },
-  "type": "commonjs",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  "name": "node-help-functions",
+  "private": true,
+  "engines": {
+    "node": ">=22"
   },
-  "sideEffects": false,
-  "files": ["dist", "CHANGELOG.md", "MIGRATION.md"],
-  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "scripts": {
     "build": "node scripts/clean.cjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.examples.json",
     "test": "npm run build && npm run typecheck && node --test tests/*.test.cjs",
-    "test:mysql": "npm run build && node --test tests/mysql.integration.cjs",
-    "test:pack": "npm run build && node scripts/pack-test.cjs",
-    "prepack": "npm run build",
-    "prepublishOnly": "npm test && npm run test:pack"
+    "test:mysql": "npm run build && node --test tests/mysql.integration.cjs"
   },
-  "peerDependencies": { "mysql2": "^3.27.0" },
-  "devDependencies": { "@types/node": "^22", "mysql2": "^3.27.0", "typescript": "~5.9.3" }
+  "dependencies": {
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "~5.9.3"
+  }
 }

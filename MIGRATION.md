@@ -1,6 +1,6 @@
 # Migrating from the standalone utilities
 
-Version 0.1.0 replaces the original helpers. Change imports and call sites together.
+The refactor changes the original API. Change imports and call sites together.
 
 | Previous API | Replacement |
 | --- | --- |
